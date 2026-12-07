@@ -20,30 +20,48 @@ PrimeDialog::~PrimeDialog()
 
 void PrimeDialog::calculate()
 {
-    bool firstOk = false;
-    bool secondOk = false;
+    bool isAOK = false;
+    bool isBOK = false;
 
-    const long long first =
-        ui->lineEditA->text().trimmed().toLongLong(&firstOk);
-    const long long second =
-        ui->lineEditB->text().trimmed().toLongLong(&secondOk);
+    const long long a =
+        ui->lineEditA->text().trimmed().toLongLong(&isAOK, 10);
+    const long long b =
+        ui->lineEditB->text().trimmed().toLongLong(&isBOK, 10);
 
-    if (!firstOk || !secondOk || first < 1 || second < 1) {
-        QMessageBox::warning(
-            this, "Ошибка ввода", "Введите два натуральных числа."
+    if (!isAOK) {
+        QMessageBox::critical(
+            this, "Ошибка", "Параметр A должен быть целым числом."
+            );
+        return;
+    }
+    if (!isBOK) {
+        QMessageBox::critical(
+            this, "Ошибка", "Параметр B должен быть целым числом."
+            );
+        return;
+    }
+    if (a < 1) {
+        QMessageBox::critical(
+            this, "Ошибка", "Параметр A должен быть натуральным числом."
+            );
+        return;
+    }
+    if (b < 1) {
+        QMessageBox::critical(
+            this, "Ошибка", "Параметр B должен быть натуральным числом."
             );
         return;
     }
 
     ui->listWidget->clear();
 
-    const long long lower = qMin(first, second);
-    const long long upper = qMax(first, second);
+    const long long lower = qMin(a, b);
+    const long long upper = qMax(a, b);
     if (upper - lower <= 1) {
         return;
     }
 
-    for (long long prime : getPrimesBetween(first, second)) {
+    for (long long prime : getPrimesBetween(a, b)) {
         ui->listWidget->addItem(QString::number(prime));
     }
 }
