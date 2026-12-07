@@ -1,0 +1,10 @@
+**/.venv/
+**/venv/
+**/__pycache__/
+**/.idea/
+**/.qtcreator/
+**/build-*/
+*.py[cod]
+*.pro.user*
+Makefile*
+*.o
